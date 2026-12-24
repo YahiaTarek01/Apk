@@ -144,7 +144,7 @@ class _HomePageState extends State<HomePage> {
     final t=targets[k]??0, a=achievedFor(k), p=t==0?0:a/t;
     return _card(Padding(padding:const EdgeInsets.symmetric(vertical:4),child:Column(children:[
       Row(children:[Expanded(child:Text(k,style:const TextStyle(fontWeight:FontWeight.bold))),Text('${(p*100).toStringAsFixed(1)}%')]),
-      const SizedBox(height:8),LinearProgressIndicator(value:p.clamp(0,1),minHeight:7,borderRadius:BorderRadius.circular(8),color:green,backgroundColor:lightGreen),
+      const SizedBox(height:8),LinearProgressIndicator(value:p.clamp(0.0,1.0).toDouble(),minHeight:7,borderRadius:BorderRadius.circular(8),color:green,backgroundColor:lightGreen),
       const SizedBox(height:6),Row(mainAxisAlignment:MainAxisAlignment.spaceBetween,children:[
         Text('محقق ${money(a)}'),Text('تارجت ${money(t)}')
       ])
@@ -182,7 +182,7 @@ class _HomePageState extends State<HomePage> {
     final name=TextEditingController();
     await showDialog(context:context,builder:(ctx)=>StatefulBuilder(builder:(ctx,refresh)=>AlertDialog(
       title:const Text('تعديل الأقسام'),content:SizedBox(width:360,child:SingleChildScrollView(child:Column(mainAxisSize:MainAxisSize.min,children:[
-        ...controllers.entries.map((e)=>Row(children:[Expanded(child:Text(e.key)),SizedBox(width:120,child:_field(e.value,'التارجت'))),IconButton(onPressed:(){controllers.remove(e.key);refresh((){});},icon:const Icon(Icons.delete_outline))])),
+        ...controllers.entries.map((e)=>Row(children:[Expanded(child:Text(e.key)),SizedBox(width:120,child:_field(e.value,'التارجت')),IconButton(onPressed:(){controllers.remove(e.key);refresh((){});},icon:const Icon(Icons.delete_outline))])),
         TextField(controller:name,decoration:const InputDecoration(labelText:'اسم قسم جديد')),
         TextButton.icon(onPressed:(){if(name.text.trim().isNotEmpty&&!controllers.containsKey(name.text.trim())){controllers[name.text.trim()]=TextEditingController(text:'0');name.clear();refresh((){});}},icon:const Icon(Icons.add),label:const Text('إضافة قسم'))
       ]))),actions:[
